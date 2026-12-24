@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Быки и коровы</title>
+    <link rel="stylesheet" href="styles/style.css">
+</head>
+<body>
+
+<section id="screen-start" class="screen">
+    <h1>Быки и коровы</h1>
+    <p>Игра на двоих. Каждый угадывает число противника.</p>
+    <input id="name1" type="text" placeholder="Имя игрока 1" maxlength="20">
+    <input id="name2" type="text" placeholder="Имя игрока 2" maxlength="20">
+    <button id="btn-start" disabled>Начать игру</button>
+</section>
+
+<section id="screen-show" class="screen hidden">
+    <h2 id="show-title">Игрок, ваше число</h2>
+    <p class="secret-big" id="show-secret">0000</p>
+    <p id="show-hint">Запомните его и передайте устройство другому игроку.</p>
+    <button id="btn-next">Далее</button>
+</section>
+
+<section id="screen-game" class="screen hidden">
+    <div class="game-header">
+        <div class="block">
+            <span class="label">Время</span>
+            <span id="timer">02:00</span>
+        </div>
+        <div class="block">
+            <span class="label">Баллы</span>
+            <span id="score">120</span>
+        </div>
+        <div class="block">
+            <span class="label">Ход</span>
+            <span id="turn-label">—</span>
+        </div>
+    </div>
+
+    <div class="guide">
+        <h3>Руководство</h3>
+        <p><b>Бык</b> — цифра угадана и стоит на своём месте.</p>
+        <p><b>Корова</b> — цифра угадана, но не на своём месте.</p>
+        <p>Введите 4 цифры без повторений и нажмите «Проверить».</p>
+    </div>
+
+    <div class="input-row">
+        <input id="guess-input" type="text" placeholder="1234" maxlength="4" inputmode="numeric">
+        <button id="btn-check">Проверить</button>
+    </div>
+    <p id="error-msg" class="error"></p>
+
+    <ul id="history"></ul>
+</section>
+
+<section id="screen-end" class="screen hidden">
+    <h2 id="result-text">Результат</h2>
+    <p id="score1"></p>
+    <p id="score2"></p>
+    <p id="secret1"></p>
+    <p id="secret2"></p>
+    <button id="btn-restart">Начать заново</button>
+</section>
+
+<script src="scripts/script.js"></script>
+</body>
+</html>
