@@ -43,6 +43,13 @@ let btnCheck = document.getElementById('btn-check')
 
 let errorMsg = document.getElementById('error-msg')
 
+let resultText = document.getElementById('result-text')
+let score1El = document.getElementById('score1')
+let score2El = document.getElementById('score2')
+let secret1El = document.getElementById('secret1')
+let secret2El = document.getElementById('secret2')
+let btnRestart = document.getElementById('btn-restart')
+
 const screens = {
     start: start,
     show: numbers_screen,
@@ -186,7 +193,7 @@ function tick() {
     updateTimerDisplay()
     if (secondsLeft <= 0) {
         stopTimer()
-        console.log('ничья')
+        endGame('draw')
     }
 }
 
@@ -202,7 +209,7 @@ function stopTimer() {
     }
 }
 
-function handleGuess(){
+function handleGuess() {
     let guess = guessInput.value.trim()
     let check = checkTry(guess)
     if (!check.ok) {
@@ -215,17 +222,33 @@ function handleGuess(){
     errorMsg.textContent = "Быки " + res.bulls + ", Коровы " + res.cows
 
     if (res.bulls === 4) {
-        stopTimer()
-        console.log('победа')
+        if (currentPlayer === playerStarted) {
+            if (lastChance) {
+                endGame('draw')
+                return
+            }
+            lastChance = true
+            currentPlayer = currentPlayer === 1 ? 2 : 1
+            if (currentPlayer === 1) {
+                turnLabel.textContent = "Ходит " + firstPlayerName.value.trim()
+            } else {
+                turnLabel.textContent = "Ходит " + secondPlayerName.value.trim()
+            }
+            guessInput.value = ''
+            guessInput.focus()
+            return
+        } else {
+            endGame(currentPlayer === 1 ? 'win1' : 'win2')
+            return
+        }
+    }
+
+    if (lastChance) {
+        endGame(playerStarted === 1 ? 'win1' : 'win2')
         return
     }
 
-    if (currentPlayer === 1) {
-        currentPlayer = 2
-    } else {
-        currentPlayer = 1
-    }
-
+    currentPlayer = currentPlayer === 1 ? 2 : 1
     if (currentPlayer === 1) {
         turnLabel.textContent = "Ходит " + firstPlayerName.value.trim()
     } else {
@@ -243,3 +266,41 @@ guessInput.addEventListener('keydown', function(e) {
         handleGuess()
     }
 })
+
+function endGame(result) {
+    stopTimer()
+    if (result === 'win1') {
+        resultText.textContent = "Победил " + firstPlayerName.value.trim()
+        score1El.textContent = "Баллы: " + secondsLeft
+        // score2El.textContent = "Баллы: 0"
+    } else if (result === 'win2') {
+        resultText.textContent = "Победил " + secondPlayerName.value.trim()
+        // score1El.textContent = "Баллы: 0"
+        score2El.textContent = "Баллы: " + secondsLeft
+    } else {
+        resultText.textContent = "Ничья"
+        score1El.textContent = "Баллы: " + secondsLeft
+        score2El.textContent = "Баллы: " + secondsLeft
+    }
+    secret1El.textContent = "Число игрока 1: " + secret1
+    secret2El.textContent = "Число игрока 2: " + secret2
+    showScreen('end')
+}
+
+function restartGame(){
+    stopTimer()
+    secondsLeft = 120
+    secret1 = ""
+    secret2 = ""
+    currentPlayer = 1
+    playerStarted = 1
+    lastChance = false
+    firstPlayerName.value = ''
+    secondPlayerName.value = ''
+    startButton.disabled = true
+    guessInput.value = ''
+    errorMsg.textContent = ''
+    showScreen('start')
+}
+
+btnRestart.addEventListener('click', restartGame)
